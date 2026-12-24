@@ -19,9 +19,9 @@ The final prototype is a cardboard Delta Robot with three servo-driven upper arm
 
 **Working demonstration video**
 
-<video controls width="100%" src="media/VID-20261221-WA0013.mp4">Your browser does not support embedded video. Open the MP4 from the media folder.</video>
+<video controls width="100%" src="VID-20261221-WA0013.mp4">Your browser does not support embedded video. Open the MP4 from the media folder.</video>
 
-The player is wired to the intended asset path. Upload the provided `VID-20261221-WA0013.mp4` as `media/VID-20261221-WA0013.mp4` to make it playable in the repository.
+The uploaded demonstration is available at [`VID-20261221-WA0013.mp4`](VID-20261221-WA0013.mp4).
 
 ### Interactive 3D model
 
@@ -29,7 +29,7 @@ The player is wired to the intended asset path. Upload the provided `VID-2026122
 
 ### Project presentation
 
-The original mobile-friendly presentation includes the project overview, design-thinking process, dimensions, electronics, working principle, limitations, future development and 3D simulation. The presentation HTML is supplied separately and must be uploaded as `presentation/Delta_Robot_Presentation_Mobile.html` to enable the repository link.
+The original mobile-friendly presentation includes the project overview, design-thinking process, dimensions, electronics, working principle, limitations, future development and 3D simulation. [Open the uploaded presentation](Delta_Robot_Presentation_Mobile.html).
 
 ---
 
@@ -124,7 +124,7 @@ The drawing contains provisional and assumed values. Verify the physical prototy
 - OLED status display.
 - ArduinoOTA and browser-based firmware update.
 
-**Original source code:** The exact `deltacode.txt` supplied for this project is intended to be committed as [`firmware/delta_robot_controller.ino`](firmware/delta_robot_controller.ino). The firmware source upload is still pending. Before publishing, replace the example Wi-Fi and ArduinoOTA passwords in the sketch with your own private values; do not publish real credentials.
+**Firmware source:** The uploaded controller is available as [`firmware/delta_robot_controller.ino`](firmware/delta_robot_controller.ino), with the original text copy at [`deltacode.txt`](deltacode.txt). Wi-Fi and OTA passwords are loaded from a local `secrets.h` file. Copy [`firmware/secrets.example.h`](firmware/secrets.example.h) to `secrets.h`, replace both placeholders with private values, and keep that file untracked (it is covered by `.gitignore`). Never publish working credentials.
 
 **Important:** The supplied sketch describes the horizontal direction mixing as provisional demonstration logic, not validated geometric inverse kinematics. SG90 travel is limited in software to 90–180 degrees; a requested 200-degree endpoint is not achievable on the assumed SG90 range. Confirm servo directions and safe mechanical limits before connecting the linkage.
 
