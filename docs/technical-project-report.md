@@ -42,19 +42,45 @@ To develop an affordable, modular and user-friendly Delta Robot prototype that d
 
 ### 2.1 Empathise — understanding the stakeholders
 
-The Empathise phase considered three stakeholder perspectives represented in the team's chart:
+The team developed three stakeholder personas and empathy maps to understand the needs of people who may specify, operate, integrate or maintain industrial robotic systems.
 
-- **Tejas — Business owner:** interested in productivity, affordability, reliable operation and reducing avoidable operating effort.
-- **Sathyanathan — Professor / HOD:** concerned with practical learning, technical feasibility, maintainability and the ability to demonstrate engineering principles.
-- **Keerthi — Industrial robotics technical lead:** focused on integration, troubleshooting, reliability and resolving technical faults.
+#### Persona 1 — Tejas, Business Owner
 
-The empathy findings indicate that stakeholders value predictable operation, reduced downtime, straightforward commissioning, clear system feedback and maintainable designs. Small-scale operators may also need an affordable solution that does not depend on complicated specialist workflows.
+- **Organisation / domain:** Private company; manufacturing and professional services.
+- **Says:** Integration between robots and PLCs is challenging; commissioning takes considerable time; troubleshooting must be faster.
+- **Thinks:** How can robot programming time be reduced? How can integration become seamless? How can recurring faults be prevented?
+- **Does:** Programs and configures industrial robots; integrates robots with PLCs and sensors; conducts testing and commissioning.
+- **Feels:** Frustrated by recurring technical issues; pressured by commissioning deadlines; concerned about unexpected downtime.
+- **Pain points:** High labour dependency and production bottlenecks.
+- **Desired gains:** Increased production speed and reduced operational costs.
 
-**Chart evidence:** The original Empathise chart is intended to appear in the project gallery. The photo files are not yet stored in this repository; see the media status note below.
+#### Persona 2 — Sathyanathan, Professor / HOD
+
+- **Organisation / domain:** Robotics and AI.
+- **Says:** The suitable robot solution depends on the application; productivity and speed are important; the solution must be scalable.
+- **Thinks:** Is the investment economically viable? Will the solution integrate with existing systems? Can it support future expansion?
+- **Does:** Analyses payload, reach and cycle time; monitors robot performance through dashboards; evaluates scalability and commissioning.
+- **Feels:** Cautious about implementation risks; confident when a system is reliable and efficient; satisfied by measurable improvements.
+- **Pain points:** High operational expenses and integration/connectivity challenges.
+- **Desired gains:** Improved accuracy and reliability, and better production visibility.
+
+#### Persona 3 — Keerthi, Technical Lead
+
+- **Organisation / domain:** FANUC; industrial robotics and automation.
+- **Says:** Robot downtime affects production; automation systems must be reliable and scalable; troubleshooting must be faster.
+- **Thinks:** How can recurring faults be prevented? Can automation performance be monitored centrally? How can engineering processes be standardised?
+- **Does:** Conducts testing and commissioning; troubleshoots technical faults; coordinates engineering teams and customer requirements.
+- **Feels:** Concerned about unexpected downtime; motivated by solving complex problems; satisfied when systems work reliably.
+- **Pain points:** Troubleshooting delays and integration complexity.
+- **Desired gains:** Faster troubleshooting and more efficient engineering.
+
+#### Empathy findings
+
+Across the three personas, the recurring themes are integration effort, commissioning time, downtime, maintainability, reliability, productivity and cost. These findings informed the team's focus on accessible controls, visible operating status, adaptable tooling and a design that can be measured and improved.
 
 ### 2.2 Ideate — generating possible solutions
 
-The team brainstormed a range of Delta Robot applications and supporting system concepts. The ideas included:
+The team brainstormed application opportunities for a Delta Robot, with an emphasis on pick-and-place operations:
 
 1. Automated colour sorting using a colour sensor.
 2. Smart food packaging and product transfer.
@@ -62,57 +88,126 @@ The team brainstormed a range of Delta Robot applications and supporting system 
 4. AI-assisted quality inspection and defect separation.
 5. PCB component pick-and-place.
 6. AI-based fruit sorting and waste segregation.
-7. Chocolate packaging and shape-recognition sorting.
-8. Smart panel sorting and bottle-cap inspection.
-9. Food decoration and IoT-based warehouse sorting.
-10. Gesture- or voice-controlled robot operation.
+7. Automatic chocolate packaging.
+8. Shape-recognition sorting.
+9. Smart panel sorting and bottle-cap inspection.
+10. Food decoration.
+11. IoT-based warehouse sorting.
+12. Gesture- or voice-controlled Delta Robot operation.
 
-The proposed intelligent sorting concept uses a camera or sensor to identify an object, a computer-vision program to classify it, a controller to coordinate the actuators and a Delta Robot with a suitable gripper to place the object into a destination bin.
+The ideation chart also records the following possible system components and their roles:
 
-**Initial block-diagram concept:**
-
-Camera / webcam → AI or computer-vision classification (Python) → ESP32 / Arduino main controller → servo control → Delta Robot and gripper → destination bins.
-
-The team's chart also identifies a possible three-bin outcome: a first category bin, a second category bin and a reject bin. The exact classification categories and sensing method will be selected during a future application-specific build.
-
-**Chart evidence:** The original Ideation / Innovation Brainstorming and Block Diagram chart is intended to appear in the project gallery.
-
-### 2.3 Define — selecting the problem to address
-
-The Define phase consolidated the stakeholder needs and brainstorming results into a focused design direction.
-
-**Target users:** Small-scale manufacturing operators and teams seeking an accessible pick-and-place demonstrator or an entry-level automation platform.
-
-**User needs:**
-- Easy operation.
-- Quick tool changes.
-- Adaptable gripping for different products.
-- Simple troubleshooting and clear status feedback.
-
-**Pain points:**
-- Time-consuming changeovers.
-- Complex controls.
-- Risk of product damage from unsuitable gripping.
-- Difficult fault identification.
-- Integration effort that can delay adoption.
-
-**Key insight:** Operators need flexible automation that is straightforward to operate, adapt and maintain.
-
-**Point of view:** Small-scale manufacturing operators need an affordable and adaptable Delta Robot because conventional automation can involve complicated operation, time-consuming changeovers and unsuitable gripping arrangements.
-
-**How might we question:** How might we develop an affordable, user-friendly Delta Robot that simplifies pick-and-place operations, enables quick tool changes and adapts gripping to different products?
-
-**Final problem statement:** Develop a modular and user-friendly Delta Robot for small-scale manufacturing that reduces changeover complexity, simplifies operation and troubleshooting, and can handle different products with an appropriately selected gripping tool.
-
-### 2.4 Design response
-
-| Identified need or pain point | Design response / next step |
+| Component | Intended role |
 |---|---|
-| Complex controls | Mobile-friendly browser interface for manual movement |
-| Difficult troubleshooting | OLED status feedback and visible operating information |
-| Time-consuming changeovers | Modular tool interface; quick-change hardware remains future work |
-| Unsuitable gripping | Select and calibrate an end-effector for each product; adaptive gripping remains future work |
-| Integration effort | ESP32 Wi-Fi access point and standalone browser control interface |
+| Arduino / ESP32 | Main controller |
+| Three servo motors | Arm movement |
+| Delta Robot frame | Mechanical structure |
+| Connecting rods | Connect and constrain the arms |
+| Gripper / suction cup | Pick objects |
+| IR sensor | Object detection |
+| Colour sensor | Colour identification |
+| Conveyor belt | Object transportation |
+| Power supply | Electrical power |
+
+#### Proposed intelligent sorting block diagram
+
+Camera / webcam (captures object images) → AI / computer vision in Python (classifies colour, shape or defects) → ESP32 / Arduino main controller (receives classification and issues motion commands) → servo control (coordinates movement) → Delta Robot and gripper (picks and places the object) → destination bins.
+
+The brainstorming chart illustrates three possible destinations: Bin 1, Bin 2 and Bin 3, with example labels Red, Green and Reject. The camera-based AI classification and sensor-based sorting are proposed application concepts, not claims about functions already implemented in the Semester 1 cardboard prototype.
+
+### 2.3 Define — narrowing the problem
+
+The Define phase translated the empathy findings and ideation work into a focused problem for the project. Four problem areas were considered.
+
+#### Problem 1 — Lack of practical learning resources
+
+**Problem statement:** Students and educational institutions need an accessible, functional Delta Robot reference model because theoretical explanations and simulations alone can make it difficult to understand real-world working principles, movement and industrial applications.
+
+**4W analysis:**
+
+| 4W | Definition |
+|---|---|
+| Who | Engineering students and faculty members |
+| What | A practical reference model to understand Delta Robot mechanisms |
+| Where | Engineering colleges, robotics laboratories and educational institutions |
+| Why | Limited hands-on exposure makes robot kinematics and applications difficult to understand |
+
+#### Problem 2 — Product damage during handling
+
+**Problem statement:** Packaging-line operators need a gentle and precise product-handling system because excessive gripping force and inaccurate placement can damage delicate products and increase material wastage.
+
+**4W analysis:**
+
+| 4W | Definition |
+|---|---|
+| Who | Line operators and quality-control personnel |
+| What | Gentle gripping and accurate product placement |
+| Where | Food-processing and pharmaceutical packaging lines |
+| Why | Products can be crushed, deformed or incorrectly positioned |
+
+#### Problem 3 — Time-consuming product changeovers
+
+**Problem statement:** Operations managers need a flexible and easily configurable automation system because changing product sizes and packaging formats requires lengthy manual adjustments and causes production downtime.
+
+**4W analysis:**
+
+| 4W | Definition |
+|---|---|
+| Who | Production and operations managers |
+| What | Faster product changeovers |
+| Where | Automated manufacturing and packaging facilities |
+| Why | Manual tool replacement and conveyor adjustments consume production time |
+
+#### Problem 4 — Complex maintenance and fault diagnosis
+
+**Problem statement:** Maintenance technicians need a user-friendly monitoring and diagnostic system because complex error codes and calibration difficulties increase troubleshooting time and unplanned production stoppages.
+
+**4W analysis:**
+
+| 4W | Definition |
+|---|---|
+| Who | Maintenance technicians and automation engineers |
+| What | Simple fault detection and troubleshooting |
+| Where | Industrial Delta Robot installations |
+| Why | Technical complexity and calibration errors increase downtime |
+
+### 2.4 Selected problem — Point of View
+
+After considering the four problem areas, the project focuses on the needs of small-scale manufacturing operators.
+
+**Point-of-View statement:**
+
+> Small-scale manufacturing machine operators need an affordable, easy-to-operate and adaptable Delta Robot because frequent product changes, complicated controls, unsuitable gripping force and difficult fault identification can interrupt production and reduce operational efficiency.
+
+### 2.5 How Might We question
+
+> How might we design an affordable and user-friendly Delta Robot for small-scale manufacturing industries that simplifies pick-and-place operations, enables quick end-effector changes, adapts gripping force to different products and provides easy-to-understand diagnostics?
+
+### 2.6 Final problem statement
+
+> Develop a modular and user-friendly Delta Robot for small-scale manufacturing industries that reduces changeover complexity, simplifies operation and troubleshooting, and handles different products with suitable gripping force.
+
+### 2.7 Define-phase design priorities
+
+The Define work identifies the following requirements for the design direction:
+
+1. **Target users:** Small-scale manufacturing industries and machine operators.
+2. **User needs:** Easy operation, quick tool changes, adaptable gripping and simple troubleshooting.
+3. **Pain points:** Time-consuming changeovers, product damage risk, complex controls and difficult fault identification.
+4. **Key insight:** Operators need flexible automation that is easy to configure, operate and maintain.
+5. **Design direction:** An affordable, modular and adaptive Delta Robot for pick-and-place applications.
+
+These are requirements and design goals. The current cardboard prototype demonstrates the basic mechanism and control concept; quick-change tooling, force-adaptive gripping and diagnostic functions remain development objectives rather than verified completed features.
+
+### 2.8 Design response
+
+| Identified need or pain point | Prototype response / future development |
+|---|---|
+| Complex controls | ESP32 Wi-Fi access point and browser-based manual control |
+| Difficult troubleshooting | OLED status feedback; more detailed diagnostics are future work |
+| Time-consuming changeovers | Modular end-effector interface planned for a later revision |
+| Unsuitable gripping | Application-specific gripper design and gripping-force control planned |
+| Integration effort | ESP32-based control architecture; broader PLC / industrial integration remains future work |
 
 ## 3. Final Prototype — construction and demonstration
 
