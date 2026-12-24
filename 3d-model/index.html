@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Delta Robot — Interactive 3D Model</title>
+<style>
+:root{color-scheme:dark;--bg:#09111e;--panel:#111e30;--line:#2a405b;--cyan:#65d9e8;--muted:#a9bdd1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#1b3550,#09111e 65%);color:#eef6ff;font:15px system-ui,Arial}
+header{padding:22px 24px;border-bottom:1px solid var(--line)}h1{margin:0;font-size:clamp(22px,4vw,34px)}header p{margin:7px 0 0;color:var(--muted)}
+main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,.8fr);gap:16px;padding:16px;max-width:1400px;margin:auto}
+.panel{background:#101d2eec;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 14px 40px #0004}
+canvas{display:block;width:100%;height:min(68vh,650px);min-height:380px;background:linear-gradient(#12243a,#0b1625);border-radius:12px}
+h2{font-size:17px;margin:0 0 12px}.control{padding:12px 0;border-bottom:1px solid #293d55}.control:last-child{border:0}
+label{display:flex;justify-content:space-between;gap:10px;color:#d9e8f7}input[type=range]{width:100%;accent-color:var(--cyan);margin-top:10px}
+button{border:1px solid #3a5877;background:#1b3550;color:white;padding:10px 13px;border-radius:9px;cursor:pointer;margin:4px 4px 4px 0}button:hover{border-color:var(--cyan)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}.stat{background:#0a1727;padding:10px;border-radius:9px;color:var(--muted)}.stat b{display:block;color:#fff;font-size:18px}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:14px}.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:10px 0}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+@media(max-width:850px){main{grid-template-columns:1fr}canvas{height:55vh;min-height:330px}}
+</style>
+</head>
+<body>
+<header><h1>DELTA ROBOT · INTERACTIVE 3D MODEL</h1><p>Dimension-based conceptual visualization · millimetres · drag to rotate the view</p></header>
+<main>
+<section class="panel"><canvas id="view" aria-label="Interactive 3D delta robot model"></canvas>
+<div class="legend"><span><i class="dot" style="background:#6bd9e8"></i>Frame / base</span><span><i class="dot" style="background:#f5b85c"></i>Upper arms</span><span><i class="dot" style="background:#a5b9ff"></i>Lower rods</span><span><i class="dot" style="background:#ed7185"></i>Moving platform</span></div>
+<button id="home">Reset view</button><button id="animate">Run demonstration</button><button id="pause">Pause</button>
+</section>
+<aside class="panel"><h2>Robot dimensions</h2>
+<div class="control"><label>Servo P1 <output id="v1">140°</output></label><input id="a1" type="range" min="90" max="180" value="140"></div>
+<div class="control"><label>Servo P2 <output id="v2">140°</output></label><input id="a2" type="range" min="90" max="180" value="140"></div>
+<div class="control"><label>Servo P3 <output id="v3">140°</output></label><input id="a3" type="range" min="90" max="180" value="140"></div>
+<div class="stats">
+<div class="stat">Base / upper plate<b>245 × 250 mm</b></div>
+<div class="stat">Frame height<b>350 mm</b></div>
+<div class="stat">Upper arm<b>90 mm</b></div>
+<div class="stat">Lower rods<b>147 mm</b></div>
+<div class="stat">Moving platform<b>80 mm side</b></div>
+<div class="stat">Actuators<b>3 × SG90</b></div>
+</div>
+<p class="note"><b>Model assumptions:</b> This visualization is a conceptual assembly view, not a manufacturing-validated CAD model or calibrated kinematic solver. It illustrates the supplied nominal dimensions. The 245 × 250 mm base, 350 mm frame height, and 90/147 mm link lengths should be checked against the physical prototype. SG90 angle controls are shown within a nominal 90°–180° software range.</p>
+</aside>
+</main>
+<script>
+const c=document.getElementById('view'),ctx=c.getContext('2d');let yaw=-.55,pitch=.32,drag=null,anim=false,t=0,last=0;
+const $=id=>document.getElementById(id),rad=d=>d*Math.PI/180;
+function resize(){const r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);draw()}
+function project(p){let [x,y,z]=p,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);let X=x*cy-y*sy,Y=x*sy+y*cy,Z=z;let yy=Y*cp-Z*sp,zz=Y*sp+Z*cp;let scale= Math.min(c.clientWidth/510,c.clientHeight/500);return [c.clientWidth/2+X*scale,c.clientHeight*.78-yy*scale-zz*scale]}
+function line(a,b,color,w=3){let A=project(a),B=project(b);ctx.strokeStyle=color;ctx.lineWidth=w;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(...A);ctx.lineTo(...B);ctx.stroke()}
+function poly(points,color,stroke='#d9e8f7'){ctx.beginPath();points.map((p,i)=>{let q=project(p);i?ctx.lineTo(...q):ctx.moveTo(...q)});ctx.closePath();ctx.fillStyle=color;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()}
+function circle(p,r,color){let q=project(p);ctx.beginPath();ctx.arc(q[0],q[1],r,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.strokeStyle='#07111d';ctx.lineWidth=2;ctx.stroke()}
+function draw(){
+ const W=c.clientWidth,H=c.clientHeight;ctx.clearRect(0,0,W,H);
+ // Ground grid
+ for(let i=-200;i<=200;i+=40){line([i,-180,0],[i,180,0],'#263a50',1);line([-200,i,0],[200,i,0],'#263a50',1)}
+ const R=112, topZ=350, base=[],bottom=[];
+ for(let i=0;i<3;i++){let a=rad(-90+i*120);base.push([R*Math.cos(a),R*Math.sin(a),topZ]);bottom.push([R*Math.cos(a),R*Math.sin(a),0])}
+ // Three upright support columns and top/base plates
+ for(let i=0;i<3;i++){line(bottom[i],base[i],'#91a7bc',7);circle(base[i],5,'#d7e6f5')}
+ poly([[ -122,-125,350],[122,-125,350],[122,125,350],[-122,125,350]],'#21435caa');
+ poly([[-122,-125,0],[122,-125,0],[122,125,0],[-122,125,0]],'#1a3046aa');
+ // Servos and linkages. Upper arm rotation is illustrative; lower rod endpoints are visually linked to platform.
+ const angles=[1,2,3].map(i=>Number($('a'+i).value));let platform=[0,0,118+(angles.reduce((s,a)=>s+a,0)/3-140)*.65],pr=40;
+ let plat=[];for(let i=0;i<3;i++){let a=rad(-90+i*120);plat.push([platform[0]+pr*Math.cos(a),platform[1]+pr*Math.sin(a),platform[2]])}
+ for(let i=0;i<3;i++){
+  const a=rad(-90+i*120),servo=[R*Math.cos(a),R*Math.sin(a),topZ-13],theta=rad(angles[i]-140);
+  const armEnd=[servo[0]+90*Math.cos(theta)*Math.cos(a),servo[1]+90*Math.cos(theta)*Math.sin(a),servo[2]-90*Math.sin(theta)];
+  line([servo[0],servo[1],topZ+5],servo,'#6bd9e8',7);circle(servo,7,'#d7e6f5');
+  line(servo,armEnd,'#f5b85c',8);circle(armEnd,6,'#ffd38a');
+  // pair of rods for each arm, slight visual separation
+  let target=plat[i],dx=target[0]-armEnd[0],dy=target[1]-armEnd[1],len=Math.hypot(dx,dy)||1,off=[-dy/len*5,dx/len*5,0];
+  line(armEnd,target,'#a5b9ff',4);line([armEnd[0]+off[0],armEnd[1]+off[1],armEnd[2]],[target[0]+off[0],target[1]+off[1],target[2]],'#d4ddff',3);
+  circle(target,4,'#ed7185');
+ }
+ poly(plat,'#9f3d57cc','#ff9bad');circle(platform,5,'#ff9bad');
+ // title and coordinate note
+ ctx.fillStyle='#d8e9fa';ctx.font='12px system-ui';ctx.fillText('Conceptual dimension-based assembly',14,22);ctx.fillStyle='#9bb0ca';ctx.fillText('Drag to rotate · sliders adjust actuator pose',14,40);
+}
+[1,2,3].forEach(i=> $('a'+i).addEventListener('input',()=>{$('v'+i).textContent=$('a'+i).value+'°';draw()}));
+c.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)});
+c.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.009;pitch=Math.max(-.9,Math.min(.9,pitch+(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];draw()});
+c.addEventListener('pointerup',()=>drag=null);c.addEventListener('pointercancel',()=>drag=null);
+$('home').onclick=()=>{yaw=-.55;pitch=.32;[1,2,3].forEach(i=>{$('a'+i).value=140;$('v'+i).textContent='140°'});draw()};
+$('animate').onclick=()=>{anim=true};$('pause').onclick=()=>{anim=false};
+function loop(ts){if(anim&&ts-last>35){t+=.035;[1,2,3].forEach((i)=>{let v=Math.round(140+12*Math.sin(t+(i-1)*2.094));$('a'+i).value=v;$('v'+i).textContent=v+'°'});draw();last=ts}requestAnimationFrame(loop)}
+new ResizeObserver(resize).observe(c);resize();requestAnimationFrame(loop);
+</script></body></html>
