@@ -1,21 +1,24 @@
-# ESP32 firmware
+# ESP32 Delta Robot firmware
 
-The project uses an ESP32-WROOM-32 / ESP32 Dev Module to control three SG90 servo motors and an SSD1306 I²C OLED.
+Main Arduino sketch: [delta_robot_controller.ino](delta_robot_controller.ino)
 
-## Main source file
+## Configure private passwords before compiling
 
-The original sketch supplied by the team is named `deltacode.txt`. Preserve that source when adding it to this folder, and name the Arduino IDE version:
+1. Copy [secrets.example.h](secrets.example.h) into this same folder and rename the copy to `secrets.h`.
+2. Open `secrets.h` and replace both placeholder strings:
+   - `WIFI_AP_PASSWORD`: Wi-Fi access-point password (at least 8 characters).
+   - `DELTA_OTA_PASSWORD`: a separate, strong OTA password.
+3. Keep `secrets.h` private. The repository's root `.gitignore` excludes it.
+4. Compile and upload the sketch to the ESP32. The running board will keep its previous credentials until the updated firmware is flashed.
 
-`delta_robot_controller.ino`
-
-**Upload status:** The source file is present in the project attachments but has not yet been committed to this repository. Upload the original file; do not replace it with a shortened example.
+Do not put real passwords in source files, screenshots, presentations, serial logs or public commits. If an earlier password was published, stop using it and replace it on the device.
 
 ## Documented functions
 
-- Wi-Fi access point and mobile browser interface.
+- ESP32 Wi-Fi access point and mobile browser interface.
 - Manual direction jogging and automatic direction demonstration.
 - STOP and return-to-centre actions.
-- OLED status display.
+- SSD1306 OLED status display.
 - ArduinoOTA and browser-based Web OTA.
 
 ## Pin reference
