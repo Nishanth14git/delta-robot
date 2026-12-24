@@ -4,6 +4,8 @@ An academic prototype of a three-actuator parallel Delta robot for pick-and-plac
 
 ## Start here
 
+- **Formal technical report:** [Read the project report](docs/technical-project-report.md)
+
 - **Interactive 3D model:** [Open the standalone model](3d-model/index.html)
 - **Firmware:** [ESP32 controller source](firmware/delta_robot_esp32.ino)
 - **Engineering drawing:** supplied assembly drawing is the reference for the nominal dimensions below.
