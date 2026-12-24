@@ -142,16 +142,6 @@ The original handwritten charts should be retained as project evidence rather th
 
 The cardboard prototype is an educational proof of concept. It demonstrates the mechanical arrangement and intended control approach; it does not establish industrial payload, cycle time, repeatability, positional accuracy or production reliability. Those performance measures require controlled testing and recorded results.
 
-## 3. Project objectives
-
-- Construct a working educational Delta robot prototype.
-- Understand the function of the upper arms, paired lower rods and moving platform.
-- Integrate three servo actuators with an ESP32 controller.
-- Provide basic manual and demonstration control.
-- Display basic operating status on an OLED.
-- Present the prototype and explain its engineering principles.
-- Establish a technically verified path towards a CAD-designed and 3D-printed revision.
-
 ## 4. Mechanical design and nominal dimensions
 
 The assembly drawing supplied with the project records the following nominal dimensions. Values marked provisional or assumed must be checked against the physical prototype before they are used for manufacturing.
@@ -252,12 +242,6 @@ A future sorting demonstrator may use the following sequence:
 6. The robot transfers the object to the selected bin.
 
 Possible destination categories include colour-based bins and a reject bin. The end effector, object detection, classification and conveyor integration are future development items unless separately demonstrated and documented.
-
-## 8. Prototype demonstration
-
-The Semester 1 prototype was presented at a class-level project expo as part of the Design Thinking Laboratory activity. The demonstration provided an opportunity to explain the mechanical arrangement, servo actuation, embedded controller and the intended pick-and-place use case.
-
-The prototype should be described as a working educational model. No unverified claims are made here about industrial throughput, payload capacity, positional accuracy, repeatability or reliability.
 
 ## 9. Limitations and engineering verification plan
 
