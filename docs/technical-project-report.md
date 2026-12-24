@@ -352,7 +352,7 @@ A future sorting demonstrator may use the following sequence:
 
 Possible destination categories include colour-based bins and a reject bin. The end effector, object detection, classification and conveyor integration are future development items unless separately demonstrated and documented.
 
-## 9. Limitations and engineering verification plan
+## 8. Limitations and engineering verification plan
 
 The following items should be resolved before the next design iteration:
 
@@ -367,7 +367,7 @@ The following items should be resolved before the next design iteration:
 9. Develop and test inverse kinematics against measured geometry.
 10. Record repeatability, payload and cycle-time results only after controlled testing.
 
-## 10. Semester 2 development roadmap
+## 9. Semester 2 development roadmap
 
 The next phase aims to move from a cardboard proof of concept towards a more precise, maintainable and application-oriented robotic system.
 
@@ -403,13 +403,13 @@ The next phase aims to move from a cardboard proof of concept towards a more pre
 
 MCP-based integration is a possible future extension. A laptop-hosted MCP server could provide a structured interface for voice-driven commands, while the ESP32 remains responsible for low-level actuator control. Any such interface should use bounded, validated commands and retain local motion and safety limits.
 
-## 11. Conclusion
+## 10. Conclusion
 
 The Delta Robot project has provided a practical introduction to parallel robotic mechanisms, mechanical linkages, servo actuation, embedded control and design thinking. The cardboard prototype served as a proof of concept and a platform for explaining the intended pick-and-place mechanism at the class-level expo.
 
 The planned Semester 2 work will focus on measurement-led CAD development, 3D-printed mechanical components, validated kinematics and application-specific automation. Progress towards an industry-oriented system will depend on documented engineering verification and measured performance rather than appearance alone.
 
-## 12. Acknowledgement
+## 11. Acknowledgement
 
 The team acknowledges the guidance and support of **Satyanadhan Sir, Head of the Department of Robotics and Autonomous Systems**, during the Design Thinking Laboratory project.
 
