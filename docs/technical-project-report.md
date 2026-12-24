@@ -20,41 +20,127 @@ The next development phase, planned for Semester 2, is to create a measured CAD 
 
 ## 1. Introduction
 
-Delta robots are parallel manipulators in which multiple driven arms coordinate the position of a moving platform. Their parallel-link arrangement is commonly suited to pick-and-place tasks where rapid, coordinated movement is required. This project applies the basic concept in a student-scale prototype to connect design thinking, mechanical construction, electronics and embedded programming.
+The Delta Robot project was undertaken as a Design Thinking Laboratory activity to explore how a parallel robotic mechanism can support pick-and-place operations. The team began by examining user needs and practical challenges in small-scale manufacturing, generated application concepts, defined a focused problem statement and developed a working cardboard prototype.
 
-The initial build prioritises demonstrating the mechanism and its control architecture using accessible prototype materials. The longer-term goal is to develop a more dimensionally controlled and application-oriented platform.
+The Semester 1 outcome is an educational proof of concept built around three SG90 servo motors, an ESP32-WROOM-32 controller and a triangular moving platform connected through paired lower rods. The prototype was demonstrated at the class-level project expo. The project is documented below in the same sequence as the design-thinking process: introduction, empathise, ideate, define and final prototype.
 
-## 2. Problem context and design thinking
+### 1.1 Project aim
 
-The ideation work considered practical challenges in production and handling environments:
+To develop an affordable, modular and user-friendly Delta Robot prototype that demonstrates pick-and-place movement and provides a foundation for future adaptation to different products and gripping tools.
 
-- Manual sorting can be repetitive and time-consuming.
-- Defective or incorrectly classified products may pass through inspection.
-- Objects of different sizes and shapes may require different handling approaches.
-- Consistent product transfer and sorting are important in packaging and assembly workflows.
+### 1.2 Project objectives
 
-### 2.1 Ideas explored
+- Construct a compact three-servo parallel-linkage demonstrator using accessible materials.
+- Understand the function of the upper arms, paired lower rods and moving platform.
+- Integrate servo actuation with an ESP32 controller.
+- Explore manual and automatic demonstration control.
+- Provide basic operating feedback through an OLED display.
+- Document the design assumptions, dimensions and limitations.
+- Establish a measured CAD and 3D-printing development plan for Semester 2.
 
-The team considered several possible Delta robot applications:
+## 2. Design Thinking Process
 
-1. Automated colour sorting.
-2. Smart food packaging.
+### 2.1 Empathise — understanding the stakeholders
+
+The Empathise phase considered three stakeholder perspectives represented in the team's chart:
+
+- **Tejas — Business owner:** interested in productivity, affordability, reliable operation and reducing avoidable operating effort.
+- **Sathyanathan — Professor / HOD:** concerned with practical learning, technical feasibility, maintainability and the ability to demonstrate engineering principles.
+- **Keerthi — Industrial robotics technical lead:** focused on integration, troubleshooting, reliability and resolving technical faults.
+
+The empathy findings indicate that stakeholders value predictable operation, reduced downtime, straightforward commissioning, clear system feedback and maintainable designs. Small-scale operators may also need an affordable solution that does not depend on complicated specialist workflows.
+
+**Chart evidence:** The original Empathise chart is intended to appear in the project gallery. The photo files are not yet stored in this repository; see the media status note below.
+
+### 2.2 Ideate — generating possible solutions
+
+The team brainstormed a range of Delta Robot applications and supporting system concepts. The ideas included:
+
+1. Automated colour sorting using a colour sensor.
+2. Smart food packaging and product transfer.
 3. Pharmaceutical package sorting.
-4. AI-assisted quality inspection.
+4. AI-assisted quality inspection and defect separation.
 5. PCB component pick-and-place.
-6. Waste segregation and object sorting.
-7. Bottle-cap and panel inspection.
-8. Shape-recognition-based sorting.
-9. IoT-enabled warehouse sorting.
-10. Gesture- or voice-controlled operation.
+6. AI-based fruit sorting and waste segregation.
+7. Chocolate packaging and shape-recognition sorting.
+8. Smart panel sorting and bottle-cap inspection.
+9. Food decoration and IoT-based warehouse sorting.
+10. Gesture- or voice-controlled robot operation.
 
-### 2.2 Proposed system concept
+The proposed intelligent sorting concept uses a camera or sensor to identify an object, a computer-vision program to classify it, a controller to coordinate the actuators and a Delta Robot with a suitable gripper to place the object into a destination bin.
 
-The proposed intelligent sorting workflow is:
+**Initial block-diagram concept:**
 
-**Camera / sensor → computer-vision classification → main controller → servo actuation → Delta robot and end effector → destination bins.**
+Camera / webcam → AI or computer-vision classification (Python) → ESP32 / Arduino main controller → servo control → Delta Robot and gripper → destination bins.
 
-For a future vision-based implementation, image processing may classify object colour, shape or visible defects. The controller would then select a corresponding pick-and-place destination. This workflow is a proposed development direction and should not be interpreted as a fully implemented feature of the current prototype.
+The team's chart also identifies a possible three-bin outcome: a first category bin, a second category bin and a reject bin. The exact classification categories and sensing method will be selected during a future application-specific build.
+
+**Chart evidence:** The original Ideation / Innovation Brainstorming and Block Diagram chart is intended to appear in the project gallery.
+
+### 2.3 Define — selecting the problem to address
+
+The Define phase consolidated the stakeholder needs and brainstorming results into a focused design direction.
+
+**Target users:** Small-scale manufacturing operators and teams seeking an accessible pick-and-place demonstrator or an entry-level automation platform.
+
+**User needs:**
+- Easy operation.
+- Quick tool changes.
+- Adaptable gripping for different products.
+- Simple troubleshooting and clear status feedback.
+
+**Pain points:**
+- Time-consuming changeovers.
+- Complex controls.
+- Risk of product damage from unsuitable gripping.
+- Difficult fault identification.
+- Integration effort that can delay adoption.
+
+**Key insight:** Operators need flexible automation that is straightforward to operate, adapt and maintain.
+
+**Point of view:** Small-scale manufacturing operators need an affordable and adaptable Delta Robot because conventional automation can involve complicated operation, time-consuming changeovers and unsuitable gripping arrangements.
+
+**How might we question:** How might we develop an affordable, user-friendly Delta Robot that simplifies pick-and-place operations, enables quick tool changes and adapts gripping to different products?
+
+**Final problem statement:** Develop a modular and user-friendly Delta Robot for small-scale manufacturing that reduces changeover complexity, simplifies operation and troubleshooting, and can handle different products with an appropriately selected gripping tool.
+
+### 2.4 Design response
+
+| Identified need or pain point | Design response / next step |
+|---|---|
+| Complex controls | Mobile-friendly browser interface for manual movement |
+| Difficult troubleshooting | OLED status feedback and visible operating information |
+| Time-consuming changeovers | Modular tool interface; quick-change hardware remains future work |
+| Unsuitable gripping | Select and calibrate an end-effector for each product; adaptive gripping remains future work |
+| Integration effort | ESP32 Wi-Fi access point and standalone browser control interface |
+
+## 3. Final Prototype — construction and demonstration
+
+The final Semester 1 outcome is a working cardboard Delta Robot prototype presented at the class-level Design Thinking Laboratory expo. The structure demonstrates the three-actuator parallel mechanism: each SG90 servo drives an upper arm, paired lower rods connect the arms to a triangular moving platform, and the coordinated mechanism demonstrates the intended pick-and-place motion concept.
+
+The prototype integrates an ESP32-WROOM-32 controller and an SSD1306 OLED display. The firmware project includes wireless control and demonstration modes; actual performance and calibration must be verified on the physical assembly.
+
+### 3.1 Prototype demonstration video
+
+The project team supplied a video of the Delta Robot working. The video is intended to be embedded here as the primary evidence of the final prototype demonstration:
+
+**[Delta Robot working demonstration video](../media/delta-robot-working.mp4)**
+
+> **Media upload pending:** The video source is available in the project conversation, but the connected GitHub file tool currently supports text files only. The MP4 has not yet been committed to this repository, so the link will become playable after the video is uploaded to `media/delta-robot-working.mp4`.
+
+### 3.2 Design-thinking chart photographs
+
+The original handwritten charts should be retained as project evidence rather than replaced with rewritten summaries:
+
+- [Empathise chart photograph](../media/design-thinking/empathise-chart.jpg)
+- [Ideate and block-diagram chart photograph](../media/design-thinking/ideate-block-diagram.jpg)
+- [Project ideas and required-components chart photograph](../media/design-thinking/project-ideas-components.jpg)
+
+> **Photo upload pending:** These image links define the intended repository paths. The original photographs have not yet been uploaded as binary image files through the available GitHub connection.
+
+### 3.3 Prototype evidence and scope
+
+The cardboard prototype is an educational proof of concept. It demonstrates the mechanical arrangement and intended control approach; it does not establish industrial payload, cycle time, repeatability, positional accuracy or production reliability. Those performance measures require controlled testing and recorded results.
 
 ## 3. Project objectives
 
