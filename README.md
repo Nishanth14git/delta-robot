@@ -1,63 +1,145 @@
-# Delta Robot — Engineering Project
+# DELTA ROBOT
+### A low-cost, three-servo parallel robot prototype for pick-and-place exploration
 
-An academic prototype of a three-actuator parallel Delta robot for pick-and-place demonstrations and future automated sorting applications.
+A Design Thinking Laboratory project developed as a classroom-scale working prototype. The repository brings together the team's design process, engineering concept, interactive 3D visualization, ESP32 firmware and prototype demonstration.
 
-## Start here
+**Project stage:** Semester 1 cardboard prototype  
+**Controller:** ESP32-WROOM-32  
+**Actuation:** 3 × SG90 servo motors  
+**Display:** SSD1306 I²C OLED  
+**Next stage:** CAD redesign and 3D-printed mechanical prototype in Semester 2
 
-- **Formal technical report:** [Read the project report](docs/technical-project-report.md)
+---
 
-- **Interactive 3D model:** [Open the standalone model](3d-model/index.html)
-- **Firmware:** [ESP32 controller source](firmware/delta_robot_esp32.ino)
-- **Engineering drawing:** supplied assembly drawing is the reference for the nominal dimensions below.
-- **Project concepts:** automated colour sorting, food packaging, pharmaceutical package sorting, AI-based quality inspection and PCB component placement.
+## Project showcase
 
-## Prototype specification
+### Working prototype
 
-| Parameter | Nominal value |
+The final prototype is a cardboard Delta Robot with three servo-driven upper arms, paired lower connecting rods and a triangular moving platform.
+
+**Working demonstration video:**  
+The original MP4 is supplied in the project files. It still needs to be uploaded to `media/delta-robot-working.mp4` before GitHub can play it directly from this README.
+
+### Interactive 3D model
+
+[Open the standalone 3D model](3d-model/index.html)
+
+### Project presentation
+
+The original mobile-friendly presentation includes the project overview, design-thinking process, dimensions, electronics, working principle, limitations, future development and 3D simulation. The presentation HTML is supplied separately and must be uploaded as `presentation/Delta_Robot_Presentation_Mobile.html` to enable the repository link.
+
+---
+
+## Design Thinking journey
+
+The project is organised around the same sequence used by the team:
+
+1. **Introduction** — Delta Robot structure, working principle, advantages and industrial applications.
+2. **Empathise** — three stakeholder personas and their empathy maps.
+3. **Ideate** — application brainstorming, components, system block diagram and sorting concepts.
+4. **Define** — four problem statements, 4W analysis, target users, user needs, pain points, Point of View, How Might We and final problem statement.
+5. **Prototype** — cardboard frame, three-servo linkage, ESP32 control, OLED status and expo demonstration.
+
+### Empathise
+
+The three personas represent:
+- Tejas — business owner / manufacturing stakeholder.
+- Sathyanathan — Professor and HOD, Robotics and AI.
+- Keerthi — industrial robotics technical lead.
+
+### Ideate
+
+The team explored colour sorting, food packaging, pharmaceutical sorting, AI-assisted quality inspection, PCB pick-and-place, waste segregation, fruit sorting, parcel sorting, bottle-cap inspection, food decoration and warehouse sorting.
+
+Proposed intelligent sorting flow:
+
+`Camera → Computer vision / AI → ESP32 → Servo control → Delta Robot + end effector → Sorting bins`
+
+Computer vision, AI classification, adaptive gripping and automatic bin sorting are proposed future extensions, not completed features of the current cardboard model.
+
+### Define
+
+Four problem areas were evaluated:
+- Lack of practical learning resources.
+- Product damage during handling.
+- Time-consuming product changeovers.
+- Complex maintenance and fault diagnosis.
+
+**Selected Point of View:** Small-scale manufacturing machine operators need an affordable, easy-to-operate and adaptable Delta Robot because frequent product changes, complicated controls, unsuitable gripping force and difficult fault identification can interrupt production and reduce operational efficiency.
+
+**How Might We:** How might we design an affordable and user-friendly Delta Robot for small-scale manufacturing that simplifies pick-and-place, enables quick end-effector changes, adapts gripping to different products and provides understandable diagnostics?
+
+**Final problem statement:** Develop a modular and user-friendly Delta Robot for small-scale manufacturing industries that reduces changeover complexity, simplifies operation and troubleshooting, and handles different products with suitable gripping force.
+
+---
+
+## Mechanical concept and nominal dimensions
+
+| Element | Project value |
 |---|---:|
-| Base / upper plate | 245 × 250 mm (provisional) |
+| Base / upper plate | 245 × 250 mm (provisional envelope) |
 | Frame height | 350 mm |
-| Plate thickness | 6 mm (drawing assumption) |
-| Vertical supports | 3, 80 mm wide × 6 mm thick (assumed) |
-| Upper servo arm, pivot-to-centre | 90 mm |
-| Lower connecting rods, pivot-to-centre | 147 mm (2 rods per arm) |
+| Upper servo arms | 90 mm pivot-centre length |
+| Lower connecting rods | 147 mm pivot-centre length; 2 per arm |
 | Moving platform | Equilateral triangle, 80 mm side |
-| Actuators | 3 × SG90 servo motors |
-| Controller | ESP32-WROOM-32 |
-| Display | SSD1306 OLED, 0.96 in, I²C, 128 × 64 |
-| Battery | 2 × 18650 cells, 2S (7.4 V nominal) |
-| Battery protection | HX-2S-D20 BMS |
-| DC conversion | LM2596 buck converter (7.4 V to 5 V nominal) |
+| Servo mounting P1 | (120, 15) mm |
+| Servo mounting P2 | (225, 170) mm |
+| Servo mounting P3 | (30, 195) mm |
+| Actuators | 3 × SG90 |
 
-## Control and electronics overview
+The drawing contains provisional and assumed values. Verify the physical prototype and reconcile drawing differences before manufacturing CAD parts.
 
-The ESP32 is the main controller. Three servo signal outputs are assigned to GPIO 18, 19 and 23. The OLED uses I²C (SDA GPIO 21, SCL GPIO 22). The BMS protects the 2-cell series battery pack; the buck converter provides a regulated supply rail. Servo power must come from a suitably rated regulated supply, with a common ground between the servo supply and ESP32. Do not power the servos from the ESP32 3.3 V pin.
+## Electronics and firmware
 
-## Software
+| Component | Role |
+|---|---|
+| ESP32-WROOM-32 | Main controller and Wi-Fi access point |
+| 3 × SG90 | Three arm actuators |
+| SSD1306 OLED | Mode and servo-status display |
+| HX-2S-D20 BMS | 2-cell battery-pack protection |
+| LM2596 buck converter | Regulated DC step-down |
+| 2 × 18650 cells | 2S battery pack, 7.4 V nominal |
 
-The firmware provides a Wi-Fi access point, browser-based manual jogging, a direction demo sequence, OLED status, ArduinoOTA and browser-based firmware update. The supplied sketch explicitly describes its current direction mixing as provisional demonstration logic, **not validated geometric inverse kinematics**. Validate servo neutral, direction, travel limits and mechanical clearances with the linkage disconnected before powered mechanical testing.
+### Firmware functions documented in the supplied sketch
 
-## Important engineering verification
+- ESP32 Wi-Fi access point and mobile browser control page.
+- Manual direction jog: left, right, up, down, vertical up and vertical down.
+- Automatic direction demonstration.
+- STOP and return-to-centre controls.
+- OLED status display.
+- ArduinoOTA and browser-based firmware update.
 
-- The assembly drawing labels the base envelope as provisional; measure the physical plate.
-- Confirm the three servo pivot coordinates, servo horn geometry, lower-rod pivot spacing and platform attachment coordinates on the actual prototype.
-- The drawing lists servo mounting coordinates P1 (120, 15), P2 (225, 170), P3 (30, 195) mm; check these against the actual plate datum before using them in CAD.
-- SG90 servos are commonly treated as approximately 0–180° devices. A requested 200° endpoint is not a valid assumed SG90 travel; firmware must respect the calibrated safe range.
-- The standalone 3D page is an explanatory visualization, not a dimensionally certified CAD assembly or a substitute for calibration.
+**Source-code upload:** The exact `deltacode.txt` supplied for this project should be committed as `firmware/delta_robot_controller.ino`. It is not yet present in the repository. Do not substitute a rewritten sketch: retain the supplied source and its calibration comments.
 
-## Proposed application workflow
+**Important:** The supplied sketch describes the horizontal direction mixing as provisional demonstration logic, not validated geometric inverse kinematics. SG90 travel is limited in software to 90–180 degrees; a requested 200-degree endpoint is not achievable on the assumed SG90 range. Confirm servo directions and safe mechanical limits before connecting the linkage.
 
-Camera / webcam → computer vision classification → ESP32 command interface → three-servo Delta mechanism + gripper → destination bins (e.g. colour classes or reject bin).
+## Semester 2 development
 
-Potential applications include fruit and object colour sorting, food packaging, pharmaceutical package handling, PCB component placement, panel sorting, bottle-cap inspection and quality inspection. These are proposed future applications; they are not all demonstrated by the current prototype.
+The next stage is to:
+- Measure the physical prototype and establish a consistent CAD datum.
+- Create a parametric CAD assembly and dimensioned drawings.
+- 3D-print the frame, servo mounts, arms and moving platform.
+- Refine joints, rods, stiffness and alignment.
+- Validate kinematics, calibration, workspace and collision limits.
+- Investigate interchangeable grippers, camera-based classification and application-specific sorting.
+- Evaluate performance using measured payload, repeatability, accuracy and cycle-time data.
 
-## Repository layout
+---
 
-- `3d-model/` — standalone interactive 3D model.
-- `firmware/` — ESP32 sketch.
-- `docs/` — engineering notes and project information.
-- `media/` — project photographs and demonstration media (to be added).
+## Repository navigation
 
-## Safety and scope
+| Folder / file | Contents |
+|---|---|
+| `3d-model/` | Standalone interactive 3D model |
+| `firmware/` | ESP32 firmware and setup notes |
+| `presentation/` | Original presentation HTML (upload pending) |
+| `media/` | Design-thinking charts, prototype photos and working video (binary upload pending) |
+| `docs/technical-project-report.md` | Detailed engineering reference and validation notes |
 
-This is a student prototype. Treat the model and dimensions as provisional until physically measured. Use an appropriately rated regulated servo supply, verify polarity and common ground, and keep hands clear of moving linkages during testing.
+## Team and acknowledgement
+
+Developed as a Design Thinking Laboratory activity and presented at a class-level expo. The team acknowledges the guidance of **Satyanadhan Sir, Head of the Department of Robotics and Autonomous Systems**.
+
+---
+
+*This repository distinguishes implemented prototype functions from proposed future features. Industrial performance, payload, repeatability and accuracy should only be claimed after controlled testing.*
