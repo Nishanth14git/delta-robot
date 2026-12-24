@@ -1,27 +1,19 @@
 # Project media
 
-This folder is reserved for the original visual evidence from the Design Thinking Laboratory project.
+Upload the original visual assets so the root README and presentation can display the actual project evidence.
 
-## Required files
+## Prototype demonstration
 
-Upload the original chart photographs using these exact names:
+- `delta-robot-working.mp4` — working cardboard Delta Robot demonstration video.
 
-- `design-thinking/empathise-chart.jpg`
+## Design Thinking charts and screenshots
+
+- `design-thinking/delta-robot-introduction-poster.jpg`
+- `design-thinking/empathise-personas-chart.jpg`
 - `design-thinking/ideate-block-diagram.jpg`
 - `design-thinking/project-ideas-components.jpg`
+- `design-thinking/define-four-problem-statements.png`
+- `design-thinking/define-pov-hmw-final-problem.png`
+- `design-thinking/define-target-users-needs.png`
 
-Upload the final working prototype video as:
-
-- `delta-robot-working.mp4`
-
-The report links to these paths. Once the binary files are uploaded, the chart images and video link will resolve from the report.
-
-## Upload through GitHub
-
-1. Open the repository in GitHub.
-2. Open this `media` folder (create the `design-thinking` subfolder if needed).
-3. Choose **Add file → Upload files**.
-4. Upload the original photos and MP4 with the exact filenames above.
-5. Commit the files to the `main` branch.
-
-Keep the original, unedited photos and video where possible so they remain authentic project evidence. If the MP4 exceeds GitHub's normal browser upload limit, use Git LFS or attach it to a GitHub Release and update the report link accordingly.
+Use GitHub **Add file → Upload files** to add the original photos and MP4. Keep original files intact where possible. The MP4 has not yet been committed, so it cannot play inside GitHub until uploaded.
