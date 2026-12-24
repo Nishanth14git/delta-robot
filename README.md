@@ -17,8 +17,11 @@ A Design Thinking Laboratory project developed as a classroom-scale working prot
 
 The final prototype is a cardboard Delta Robot with three servo-driven upper arms, paired lower connecting rods and a triangular moving platform.
 
-**Working demonstration video:**  
-The original MP4 is supplied in the project files. It still needs to be uploaded to `media/delta-robot-working.mp4` before GitHub can play it directly from this README.
+**Working demonstration video**
+
+<video controls width="100%" src="media/delta-robot-working.mp4">Your browser does not support embedded video. Open the MP4 from the media folder.</video>
+
+The player is wired to the intended asset path. Upload the original `VID-20261222-WA0026.mp4` as `media/delta-robot-working.mp4` to make it playable in the repository.
 
 ### Interactive 3D model
 
@@ -46,6 +49,18 @@ The three personas represent:
 - Tejas — business owner / manufacturing stakeholder.
 - Sathyanathan — Professor and HOD, Robotics and AI.
 - Keerthi — industrial robotics technical lead.
+
+### Original Design Thinking charts
+
+The README gallery is connected to the original chart assets. Upload the corresponding photographs to the paths below to display them here.
+
+| Chart | Asset path |
+|---|---|
+| Introduction poster | `media/design-thinking/delta-robot-introduction-poster.jpg` |
+| Empathise personas | `media/design-thinking/empathise-personas-chart.jpg` |
+| Ideate / block diagram | `media/design-thinking/ideate-block-diagram.jpg` |
+| Project ideas / components | `media/design-thinking/project-ideas-components.jpg` |
+| Define phase screenshots | `media/design-thinking/define-*.png` |
 
 ### Ideate
 
@@ -109,7 +124,7 @@ The drawing contains provisional and assumed values. Verify the physical prototy
 - OLED status display.
 - ArduinoOTA and browser-based firmware update.
 
-**Source-code upload:** The exact `deltacode.txt` supplied for this project should be committed as `firmware/delta_robot_controller.ino`. It is not yet present in the repository. Do not substitute a rewritten sketch: retain the supplied source and its calibration comments.
+**Original source code:** The exact `deltacode.txt` supplied for this project is intended to be committed as [`firmware/delta_robot_controller.ino`](firmware/delta_robot_controller.ino). The source file has not yet been committed; the firmware folder contains setup notes only. Upload the original sketch unchanged rather than substituting a rewritten example.
 
 **Important:** The supplied sketch describes the horizontal direction mixing as provisional demonstration logic, not validated geometric inverse kinematics. SG90 travel is limited in software to 90–180 degrees; a requested 200-degree endpoint is not achievable on the assumed SG90 range. Confirm servo directions and safe mechanical limits before connecting the linkage.
 
