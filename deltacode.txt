@@ -44,9 +44,15 @@
 
 // ---------------- Wi-Fi ----------------
 const char* AP_SSID = "Delta Robot";
-// WPA2 passphrases must be at least 8 characters. "del123" is too short,
-// so this sketch uses "del12345" (the requested text plus 45).
-const char* AP_PASSWORD = "del12345";
+// Keep real credentials in the local, untracked secrets.h file.
+#include "secrets.h"
+#ifndef WIFI_AP_PASSWORD
+#error "Create secrets.h using secrets.example.h and define WIFI_AP_PASSWORD."
+#endif
+#ifndef DELTA_OTA_PASSWORD
+#error "Create secrets.h using secrets.example.h and define DELTA_OTA_PASSWORD."
+#endif
+const char* AP_PASSWORD = WIFI_AP_PASSWORD;
 WebServer server(80);
 
 // ---------------- Pins ----------------
@@ -380,7 +386,7 @@ void handleStatus() {
 // ---------------- OTA UPDATE ----------------
 // Web OTA page: http://192.168.4.1/update
 // Arduino IDE OTA hostname: DeltaRobot-ESP32
-// ArduinoOTA password: deltaOTA123
+// ArduinoOTA password is loaded from local secrets.h.
 void handleUpdatePage() {
   const char page[] PROGMEM = R"rawliteral(
   <!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -430,7 +436,7 @@ void handleFirmwareUploadResult() {
 
 void setupArduinoOTA() {
   ArduinoOTA.setHostname("DeltaRobot-ESP32");
-  ArduinoOTA.setPassword("deltaOTA123");
+  ArduinoOTA.setPassword(DELTA_OTA_PASSWORD);
   ArduinoOTA.onStart([]() {
     activeMove = MOVE_STOP;
     autoRunning = false;
@@ -442,7 +448,6 @@ void setupArduinoOTA() {
   });
   ArduinoOTA.begin();
   Serial.println("ArduinoOTA ready: DeltaRobot-ESP32");
-  Serial.println("ArduinoOTA password: deltaOTA123");
 }
 
 void setupWebServer() {
@@ -487,7 +492,6 @@ void setup() {
   Serial.println("Horizontal directions remain provisional differential servo mixing, not geometric inverse kinematics.");
   Serial.print("Wi-Fi AP: "); Serial.println(apOK ? "Started" : "FAILED");
   Serial.print("Network: "); Serial.println(AP_SSID);
-  Serial.print("Password: "); Serial.println(AP_PASSWORD);
   Serial.print("Open: http://"); Serial.println(WiFi.softAPIP());
 
   setupWebServer();
