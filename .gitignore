@@ -1,0 +1,3 @@
+# Private ESP32 credentials - never commit
+secrets.h
+**/secrets.h
