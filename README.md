@@ -19,9 +19,9 @@ The final prototype is a cardboard Delta Robot with three servo-driven upper arm
 
 **Working demonstration video**
 
-<video controls width="100%" src="media/delta-robot-working.mp4">Your browser does not support embedded video. Open the MP4 from the media folder.</video>
+<video controls width="100%" src="media/VID-20261221-WA0013.mp4">Your browser does not support embedded video. Open the MP4 from the media folder.</video>
 
-The player is wired to the intended asset path. Upload the original `VID-20261222-WA0026.mp4` as `media/delta-robot-working.mp4` to make it playable in the repository.
+The player is wired to the intended asset path. Upload the provided `VID-20261221-WA0013.mp4` as `media/VID-20261221-WA0013.mp4` to make it playable in the repository.
 
 ### Interactive 3D model
 
@@ -124,7 +124,7 @@ The drawing contains provisional and assumed values. Verify the physical prototy
 - OLED status display.
 - ArduinoOTA and browser-based firmware update.
 
-**Original source code:** The exact `deltacode.txt` supplied for this project is intended to be committed as [`firmware/delta_robot_controller.ino`](firmware/delta_robot_controller.ino). The source file has not yet been committed; the firmware folder contains setup notes only. Upload the original sketch unchanged rather than substituting a rewritten example.
+**Original source code:** The exact `deltacode.txt` supplied for this project is intended to be committed as [`firmware/delta_robot_controller.ino`](firmware/delta_robot_controller.ino). The firmware source upload is still pending. Before publishing, replace the example Wi-Fi and ArduinoOTA passwords in the sketch with your own private values; do not publish real credentials.
 
 **Important:** The supplied sketch describes the horizontal direction mixing as provisional demonstration logic, not validated geometric inverse kinematics. SG90 travel is limited in software to 90–180 degrees; a requested 200-degree endpoint is not achievable on the assumed SG90 range. Confirm servo directions and safe mechanical limits before connecting the linkage.
 
