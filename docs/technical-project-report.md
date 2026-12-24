@@ -28,6 +28,16 @@ The Semester 1 outcome is an educational proof of concept built around three SG9
 
 To develop an affordable, modular and user-friendly Delta Robot prototype that demonstrates pick-and-place movement and provides a foundation for future adaptation to different products and gripping tools.
 
+### 1.3 Project introduction poster
+
+The team's introductory chart presents the project as **“Delta Robot — High-Speed Parallel Robot for Pick-and-Place Operations.”** It introduces the structure and working principle of a Delta Robot, its main features, advantages and representative industrial applications.
+
+The poster identifies the main structural elements as a fixed base, three servo-driven arms / parallel linkages and an end effector. It illustrates the pick-and-place cycle as moving from an initial position, approaching an object, picking it, moving to the destination, releasing it and returning. The poster also highlights pharmaceutical handling, electronics assembly, food packaging and sorting operations as application areas.
+
+![Delta Robot introduction and applications poster](../media/design-thinking/delta-robot-introduction-poster.jpg)
+
+*Figure 1. Original project introduction poster prepared by the team. The image file must be uploaded to the repository path shown above.*
+
 ### 1.2 Project objectives
 
 - Construct a compact three-servo parallel-linkage demonstrator using accessible materials.
@@ -227,9 +237,13 @@ The project team supplied a video of the Delta Robot working. The video is inten
 
 The original handwritten charts should be retained as project evidence rather than replaced with rewritten summaries:
 
-- [Empathise chart photograph](../media/design-thinking/empathise-chart.jpg)
+- ![Empathise persona and empathy-map chart](../media/design-thinking/empathise-personas-chart.jpg)
+- ![Delta Robot introduction poster](../media/design-thinking/delta-robot-introduction-poster.jpg)
 - [Ideate and block-diagram chart photograph](../media/design-thinking/ideate-block-diagram.jpg)
 - [Project ideas and required-components chart photograph](../media/design-thinking/project-ideas-components.jpg)
+- [Define phase — Point of View, How Might We and final problem statement](../media/design-thinking/define-pov-hmw-final-problem.png)
+- [Define phase — four problem statements and 4W analysis](../media/design-thinking/define-four-problem-statements.png)
+- [Define phase — target users and user needs](../media/design-thinking/define-target-users-needs.png)
 
 > **Photo upload pending:** These image links define the intended repository paths. The original photographs have not yet been uploaded as binary image files through the available GitHub connection.
 
